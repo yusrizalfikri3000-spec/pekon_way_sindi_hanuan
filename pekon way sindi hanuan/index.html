@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — Pemerintah Pekon Way Sindi Hanuan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+
+  <div class="gov-strip">
+    <div class="container gov-strip-inner">
+      <div>Pemerintah Kabupaten Pesisir Barat • Kecamatan Karya Penggawa • <strong>Pekon Way Sindi Hanuan</strong></div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="strip-contact">Kode Pos 34878 • Jam Pelayanan: Senin–Jumat 08.00–15.30 WIB</span>
+        <button type="button" class="font-toggle-btn" id="btn-toggle-font" title="Perbesar ukuran tulisan agar lebih mudah dibaca">🔍 Perbesar Huruf</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo" id="public-brand-logo"></div>
+        <div>
+          <div class="brand-title" id="public-brand-title">Pekon Way Sindi Hanuan</div>
+          <div class="brand-sub" id="public-brand-sub">Kec. Karya Penggawa, Kab. Pesisir Barat</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="public-nav-links">
+        <a href="index.html" class="nav-link" data-nav="home">Beranda</a>
+        <a href="layanan.html" class="nav-link" data-nav="layanan">Layanan Surat</a>
+        <a href="profil.html" class="nav-link" data-nav="profil">Profil &amp; Aparatur</a>
+        <a href="pembangunan.html" class="nav-link" data-nav="pembangunan">APBPekon &amp; Pembangunan</a>
+        <a href="berita.html" class="nav-link" data-nav="berita">Berita &amp; Agenda</a>
+        <a href="dashboard.html" class="btn btn-primary nav-mobile-admin-link">⚙️ Dashboard Aparatur</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary">Dashboard Aparatur</a>
+        <button class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">🏡 Portal Resmi Masyarakat &amp; Pemerintah Pekon</div>
+          <h1>Selamat Datang di Website Resmi Pekon Way Sindi Hanuan</h1>
+          <p id="hero-desc">
+            Sekarang mengurus surat dari rumah jadi lebih mudah. Warga juga dapat memantau pembangunan pekon, melihat anggaran desa, dan menyampaikan usulan langsung kepada aparatur pekon.
+          </p>
+          <div class="hero-cta">
+            <a href="layanan.html" class="btn btn-accent btn-lg">📝 Mau Buat Surat</a>
+            <a href="layanan.html#cek-surat-box" class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.12); color:#fff; border-color: rgba(255,255,255,0.35);">
+              🔍 Cek Status Surat
+            </a>
+            <a href="dashboard.html?tab=surat-otomatis" class="btn btn-outline btn-lg" style="background: rgba(10,54,34,0.65); color:#fde68a; border-color: rgba(253,230,138,0.45);">
+              ⚙️ Masuk Aparatur Pekon
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stats-card">
+          <div class="hero-stats-title">📊 Sekilas Data Pekon Kita</div>
+          <div class="hero-stats-grid" id="hero-stats-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Kartu Akses Cepat Ramah Warga -->
+    <div class="container quick-hub-wrap">
+      <div class="quick-hub">
+        <a href="layanan.html" class="quick-hub-card">
+          <div class="quick-hub-icon" style="background:#e8f5ee; color:#0f5132;">📝</div>
+          <div>
+            <div class="quick-hub-title">Urus Surat Online</div>
+            <div class="quick-hub-desc">Domisili, Usaha (SKU), SKTM, KTP/KK, dan pengantar lainnya.</div>
+          </div>
+        </a>
+        <a href="layanan.html#cek-surat-box" class="quick-hub-card">
+          <div class="quick-hub-icon" style="background:#e0f2fe; color:#0284c7;">🔍</div>
+          <div>
+            <div class="quick-hub-title">Cek Surat Saya</div>
+            <div class="quick-hub-desc">Lihat apakah surat yang diajukan sudah selesai dicetak.</div>
+          </div>
+        </a>
+        <a href="pembangunan.html" class="quick-hub-card">
+          <div class="quick-hub-icon" style="background:#fef7e6; color:#b45309;">🏗️</div>
+          <div>
+            <div class="quick-hub-title">Uang &amp; Pembangunan</div>
+            <div class="quick-hub-desc">Lihat rincian Dana Desa dan proyek pembangunan pekon.</div>
+          </div>
+        </a>
+        <a href="layanan.html#aspirasi-box" class="quick-hub-card">
+          <div class="quick-hub-icon" style="background:#fee2e2; color:#dc2626;">💬</div>
+          <div>
+            <div class="quick-hub-title">Lapor / Usul Warga</div>
+            <div class="quick-hub-desc">Sampaikan keluhan jalan rusak, lampu mati, atau usulan warga.</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Cuplikan Layanan Surat Populer -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Pelayanan Cepat</div>
+            <h2 class="section-title">Pilih Surat yang Sering Diurus Warga</h2>
+            <p class="section-desc">Klik salah satu jenis surat di bawah ini untuk langsung mengisi formulir permohonan dari rumah.</p>
+          </div>
+          <a href="layanan.html" class="btn btn-outline">Semua Layanan Surat →</a>
+        </div>
+        <div class="grid-4" id="home-popular-surat"></div>
+      </div>
+    </section>
+
+    <!-- Cuplikan Berita & Pengumuman Terbaru -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Kabar Pekon</div>
+            <h2 class="section-title">Pengumuman &amp; Jadwal Terbaru</h2>
+            <p class="section-desc">Informasi resmi jadwal Posyandu, Musyawarah Pekon, dan pelayanan Balai Pekon.</p>
+          </div>
+          <a href="berita.html" class="btn btn-outline">Lihat Semua Berita →</a>
+        </div>
+
+        <div class="grid-3" id="home-latest-berita" style="margin-bottom: 32px;"></div>
+
+        <div class="help-banner">
+          <div>
+            <h3 style="margin-bottom:4px; color:var(--primary-dark);">🏛️ Butuh Bantuan Langsung? Datang ke Balai Pekon</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;" id="help-banner-info">
+              Pelayanan tatap muka dibuka setiap hari kerja Senin–Jumat pukul 08.00–15.30 WIB. Perangkat pekon siap membantu pengisian data Anda.
+            </p>
+          </div>
+          <a href="layanan.html" class="btn btn-primary">Ajukan Surat Sekarang</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 id="footer-pekon-name">Pemerintah Pekon Way Sindi Hanuan</h4>
+          <p id="footer-alamat" style="margin-bottom: 8px;"></p>
+          <p id="footer-kontak" style="margin-bottom: 0;"></p>
+        </div>
+        <div>
+          <h4>Halaman Website</h4>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <a href="index.html">Beranda Pekon</a>
+            <a href="layanan.html">Layanan Surat &amp; Aspirasi</a>
+            <a href="profil.html">Profil &amp; Aparatur Pekon</a>
+            <a href="pembangunan.html">APBPekon &amp; Pembangunan</a>
+            <a href="berita.html">Berita &amp; Agenda</a>
+          </div>
+        </div>
+        <div>
+          <h4>Akses Aparatur Pekon</h4>
+          <p style="margin-bottom: 10px;">Masuk ke ruang kerja aparatur untuk membuat surat otomatis, mengelola data penduduk, dan mencatat surat masuk/keluar.</p>
+          <a href="dashboard.html" class="btn btn-accent btn-sm">Buka Dashboard Aparatur</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pemerintah Pekon Way Sindi Hanuan — Kec. Karya Penggawa, Kab. Pesisir Barat</span>
+        <span>Sistem Informasi &amp; Administrasi Pekon (SIP-Pekon)</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Navigasi HP">
+    <a href="index.html" class="mobile-bottom-item" data-nav="home"><span class="mb-icon">🏠</span><span>Beranda</span></a>
+    <a href="layanan.html" class="mobile-bottom-item" data-nav="layanan"><span class="mb-icon">📝</span><span>Surat</span></a>
+    <a href="profil.html" class="mobile-bottom-item" data-nav="profil"><span class="mb-icon">🏛️</span><span>Profil</span></a>
+    <a href="pembangunan.html" class="mobile-bottom-item" data-nav="pembangunan"><span class="mb-icon">🏗️</span><span>Dana</span></a>
+    <a href="berita.html" class="mobile-bottom-item" data-nav="berita"><span class="mb-icon">📢</span><span>Kabar</span></a>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="data.js"></script>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Aparatur — Pekon Way Sindi Hanuan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+
+  <div id="admin-workspace" class="admin-shell hidden">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="brand-logo" id="admin-brand-logo" style="background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2);"></div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.94rem; line-height: 1.2;">SIP-Pekon</div>
+            <div style="font-size: 0.72rem; color: rgba(255,255,255,0.72);">Way Sindi Hanuan</div>
+          </div>
+        </div>
+        <button type="button" class="mobile-admin-toggle" id="btn-admin-mobile-menu" aria-label="Menu Aparatur">☰ Menu</button>
+      </div>
+
+      <nav class="admin-sidebar-nav" id="admin-nav">
+        <div class="sidebar-group-label">Utama</div>
+        <button class="sidebar-item active" data-tab="overview">
+          <span>📊 Ringkasan Kerja</span>
+        </button>
+
+        <div class="sidebar-group-label">Persuratan &amp; Warga</div>
+        <button class="sidebar-item" data-tab="surat-otomatis">
+          <span>📝 Buat Surat Otomatis</span>
+        </button>
+        <button class="sidebar-item" data-tab="permohonan">
+          <span>📥 Permohonan Online</span>
+          <span class="sidebar-badge" id="badge-permohonan">0</span>
+        </button>
+        <button class="sidebar-item" data-tab="agenda-surat">
+          <span>📚 Buku Agenda Surat</span>
+        </button>
+        <button class="sidebar-item" data-tab="penduduk">
+          <span>👥 Data Penduduk</span>
+        </button>
+
+        <div class="sidebar-group-label">Pembangunan &amp; Publik</div>
+        <button class="sidebar-item" data-tab="pembangunan">
+          <span>🏗️ Pembangunan &amp; APBPekon</span>
+        </button>
+        <button class="sidebar-item" data-tab="berita-admin">
+          <span>📢 Berita &amp; Agenda</span>
+        </button>
+        <button class="sidebar-item" data-tab="aduan-admin">
+          <span>💬 Aspirasi Warga</span>
+          <span class="sidebar-badge" id="badge-aduan">0</span>
+        </button>
+
+        <div class="sidebar-group-label">Sistem</div>
+        <button class="sidebar-item" data-tab="pengaturan">
+          <span>⚙️ Aparatur &amp; Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <button class="btn btn-outline" id="btn-back-public" style="width: 100%; background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.22);">
+          ← Kembali ke Beranda Warga
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h2 id="admin-page-title" style="font-size: 1.15rem; margin: 0;">Ringkasan Kerja Aparatur</h2>
+          <div id="admin-page-sub" style="font-size: 0.78rem; color: var(--text-muted);">Pemerintah Pekon Way Sindi Hanuan • Kec. Karya Penggawa</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span id="gsheet-topbar-status" class="badge badge-neutral" title="Status Sinkronisasi Database">💾 Penyimpanan Lokal</span>
+          <select id="active-operator-select" class="form-control" style="width: auto; padding: 6px 10px; font-size: 0.82rem;" title="Operator Aktif"></select>
+          <button class="btn btn-primary btn-sm" id="btn-quick-surat">+ Buat Surat Cepat</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- TAB: OVERVIEW -->
+        <section id="tab-overview" class="admin-tab">
+          <div class="grid-4" id="admin-kpi-grid" style="margin-bottom: 22px;"></div>
+
+          <div class="grid-2" style="align-items: start;">
+            <div class="card">
+              <div class="toolbar">
+                <h3 style="margin: 0; font-size: 1rem;">Pintasan Template Surat Populer</h3>
+                <button class="btn btn-ghost btn-sm" data-goto="surat-otomatis">Semua Template →</button>
+              </div>
+              <div class="grid-2" id="quick-template-list" style="gap: 10px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="toolbar">
+                <h3 style="margin: 0; font-size: 1rem;">Permohonan Warga Terbaru</h3>
+                <button class="btn btn-ghost btn-sm" data-goto="permohonan">Lihat Antrean →</button>
+              </div>
+              <div id="overview-recent-requests"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="toolbar">
+              <h3 style="margin: 0; font-size: 1rem;">Riwayat Surat Keluar Terakhir</h3>
+              <button class="btn btn-ghost btn-sm" data-goto="agenda-surat">Buka Buku Agenda →</button>
+            </div>
+            <div class="table-wrap" id="overview-recent-letters"></div>
+          </div>
+        </section>
+
+        <!-- TAB: GENERATOR SURAT OTOMATIS -->
+        <section id="tab-surat-otomatis" class="admin-tab hidden">
+          <div class="admin-guide-bar">
+            <div><strong>Panduan Cepat Aparatur:</strong> <strong>1️⃣</strong> Pilih jenis surat → <strong>2️⃣</strong> Ketik nama/NIK warga agar terisi otomatis → <strong>3️⃣</strong> Periksa kertas A4 di kanan lalu klik <strong>Cetak / PDF</strong> atau <strong>Unduh Word</strong>.</div>
+          </div>
+          <div class="letter-workspace">
+            <div class="letter-form-panel">
+              <h3 style="margin-bottom: 4px; font-size: 1.05rem;">Pengisian Data Surat Otomatis</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">
+                Pilih jenis surat, cari data warga untuk isi otomatis, lalu cetak atau ekspor ke Word.
+              </p>
+
+              <div class="form-group">
+                <label class="form-label" for="surat-template-select">1. Jenis / Template Surat</label>
+                <select class="form-control" id="surat-template-select"></select>
+              </div>
+
+              <div class="form-group autocomplete-box">
+                <label class="form-label" for="surat-cari-warga">2. Cari Warga dari Buku Penduduk (Isi Otomatis)</label>
+                <input class="form-control" id="surat-cari-warga" type="text" placeholder="Ketik Nama atau NIK warga..." autocomplete="off" />
+                <div class="autocomplete-list hidden" id="surat-warga-results"></div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="surat-nomor">Nomor Surat Otomatis</label>
+                  <div style="display: flex; gap: 6px;">
+                    <input class="form-control" id="surat-nomor" type="text" />
+                    <button class="btn btn-outline btn-sm" type="button" id="btn-regen-nomor" title="Buat nomor urut otomatis">↻</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="surat-tanggal">Tanggal Surat</label>
+                  <input class="form-control" id="surat-tanggal" type="date" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="surat-penandatangan">Pejabat Penandatangan</label>
+                <select class="form-control" id="surat-penandatangan"></select>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="surat-paper-size">Ukuran Kertas</label>
+                  <select class="form-control" id="surat-paper-size">
+                    <option value="A4">A4 (210 × 297 mm)</option>
+                    <option value="F4">F4 / Folio (215 × 330 mm)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="surat-font-family">Jenis Huruf Surat</label>
+                  <select class="form-control" id="surat-font-family">
+                    <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                    <option value="Arial, Helvetica, sans-serif">Arial</option>
+                    <option value="Calibri, 'Segoe UI', sans-serif">Calibri</option>
+                    <option value="'Bookman Old Style', Georgia, serif">Bookman Old Style</option>
+                    <option value="Cambria, Georgia, serif">Cambria</option>
+                    <option value="Tahoma, Geneva, sans-serif">Tahoma</option>
+                    <option value="Georgia, serif">Georgia</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="surat-font-size">Ukuran Huruf Isi Surat</label>
+                <select class="form-control" id="surat-font-size">
+                  <option value="11pt">11 pt (Padat)</option>
+                  <option value="11.5pt" selected>11.5 pt (Standar Surat)</option>
+                  <option value="12pt">12 pt (Resmi Besar)</option>
+                </select>
+              </div>
+
+              <hr style="border: none; border-top: 1px solid var(--border); margin: 14px 0;" />
+
+              <div id="surat-dynamic-fields"></div>
+
+              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
+                <button type="button" class="btn btn-primary" id="btn-simpan-cetak-surat">
+                  🖨️ Simpan ke Agenda &amp; Cetak / PDF
+                </button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                  <button type="button" class="btn btn-outline" id="btn-simpan-agenda-only">💾 Simpan Arsip Saja</button>
+                  <button type="button" class="btn btn-accent" id="btn-export-word">📄 Unduh Word (.doc)</button>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-surat">Bersihkan Formulir</button>
+              </div>
+            </div>
+
+            <div class="letter-preview-panel">
+              <div class="letter-preview-actions">
+                <div>
+                  <strong style="font-size: 0.88rem;" id="preview-paper-title">Pratinjau Kertas A4 Resmi (210 × 297 mm)</strong>
+                  <div style="font-size: 0.76rem; color: var(--text-muted);" id="preview-status-text">Diperbarui otomatis saat Anda mengetik</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-preview-print-only">🖨️ Cetak Langsung</button>
+                </div>
+              </div>
+              <div id="letter-a4-preview" class="a4-sheet"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PERMOHONAN ONLINE WARGA -->
+        <section id="tab-permohonan" class="admin-tab hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <select class="form-control" id="filter-permohonan-status" style="width: auto;">
+                <option value="all">Semua Status</option>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-add-permohonan">+ Catat Permohonan Loket</button>
+          </div>
+          <div class="table-wrap" id="table-permohonan-wrap"></div>
+        </section>
+
+        <!-- TAB: BUKU AGENDA SURAT -->
+        <section id="tab-agenda-surat" class="admin-tab hidden">
+          <div class="tabs">
+            <button class="tab-btn active" data-subtab="keluar">📤 Buku Agenda Surat Keluar</button>
+            <button class="tab-btn" data-subtab="masuk">📥 Buku Agenda Surat Masuk &amp; Disposisi</button>
+          </div>
+
+          <div id="subtab-keluar">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <input class="form-control" id="search-surat-keluar" type="text" placeholder="Cari nomor, nama pemohon, atau jenis surat..." style="width: 290px;" />
+              </div>
+              <div class="toolbar-group">
+                <button class="btn btn-outline btn-sm" id="btn-export-keluar-csv">Ekspor CSV Agenda</button>
+                <button class="btn btn-primary btn-sm" data-goto="surat-otomatis">+ Buat Surat Baru</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="table-surat-keluar-wrap"></div>
+          </div>
+
+          <div id="subtab-masuk" class="hidden">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <input class="form-control" id="search-surat-masuk" type="text" placeholder="Cari pengirim, perihal, atau nomor surat..." style="width: 290px;" />
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-add-surat-masuk">+ Catat Surat Masuk</button>
+            </div>
+            <div class="table-wrap" id="table-surat-masuk-wrap"></div>
+          </div>
+        </section>
+
+        <!-- TAB: DATA PENDUDUK -->
+        <section id="tab-penduduk" class="admin-tab hidden">
+          <div class="filter-pills" id="penduduk-ekonomi-pills" style="margin-bottom: 12px;"></div>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input class="form-control" id="search-penduduk" type="text" placeholder="Cari NIK, No. KK, Nama, Pekerjaan..." style="width: 240px;" />
+              <select class="form-control" id="filter-penduduk-pemangku" style="width: auto;"></select>
+              <select class="form-control" id="filter-penduduk-ekonomi" style="width: auto;">
+                <option value="all">Semua Status Ekonomi</option>
+                <option value="Mampu">Mampu</option>
+                <option value="Kurang Mampu">Kurang Mampu</option>
+                <option value="Rentan / Penerima Bantuan">Rentan / Penerima Bantuan</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+                Impor CSV
+                <input type="file" id="input-import-csv" accept=".csv" class="hidden" />
+              </label>
+              <button class="btn btn-outline btn-sm" id="btn-export-penduduk-csv">Ekspor CSV</button>
+              <button class="btn btn-primary btn-sm" id="btn-add-penduduk">+ Tambah Penduduk</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="table-penduduk-wrap"></div>
+        </section>
+
+        <!-- TAB: PEMBANGUNAN & APBPEKON -->
+        <section id="tab-pembangunan" class="admin-tab hidden">
+          <div class="tabs">
+            <button class="tab-btn active" data-pb="proyek">🏗️ Program Pembangunan Pekon</button>
+            <button class="tab-btn" data-pb="apb">💰 Realisasi APBPekon</button>
+          </div>
+
+          <div id="pb-proyek">
+            <div class="toolbar">
+              <div style="font-size: 0.88rem; color: var(--text-secondary);">Kelola proyek fisik dan pemberdayaan masyarakat yang tampil di portal transparansi publik.</div>
+              <button class="btn btn-primary btn-sm" id="btn-add-proyek">+ Tambah Program</button>
+            </div>
+            <div class="table-wrap" id="table-proyek-wrap"></div>
+          </div>
+
+          <div id="pb-apb" class="hidden">
+            <div class="toolbar">
+              <div style="font-size: 0.88rem; color: var(--text-secondary);">Atur rincian Pendapatan &amp; Belanja APBPekon Way Sindi Hanuan.</div>
+              <button class="btn btn-primary btn-sm" id="btn-add-apb">+ Tambah Pos Anggaran</button>
+            </div>
+            <div class="table-wrap" id="table-apb-wrap"></div>
+          </div>
+        </section>
+
+        <!-- TAB: BERITA & AGENDA -->
+        <section id="tab-berita-admin" class="admin-tab hidden">
+          <div class="toolbar">
+            <div style="font-size: 0.88rem; color: var(--text-secondary);">Publikasikan pengumuman resmi, jadwal posyandu, BLT, atau musyawarah pekon.</div>
+            <button class="btn btn-primary btn-sm" id="btn-add-berita">+ Terbitkan Pengumuman / Berita</button>
+          </div>
+          <div class="table-wrap" id="table-berita-wrap"></div>
+        </section>
+
+        <!-- TAB: ASPIRASI & ADUAN -->
+        <section id="tab-aduan-admin" class="admin-tab hidden">
+          <div class="toolbar">
+            <div style="font-size: 0.88rem; color: var(--text-secondary);">Pantau dan tindak lanjuti laporan serta usulan warga Pekon Way Sindi Hanuan.</div>
+          </div>
+          <div class="table-wrap" id="table-aduan-wrap"></div>
+        </section>
+
+        <!-- TAB: APARATUR & PENGATURAN -->
+        <section id="tab-pengaturan" class="admin-tab hidden">
+          <div class="grid-2" style="align-items: start;">
+            <div class="card">
+              <h3 style="margin-bottom: 14px;">Identitas Pekon &amp; Kop Surat Resmi</h3>
+              <form id="form-pengaturan-pekon">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="set-kabupaten">Kabupaten</label>
+                    <input class="form-control" id="set-kabupaten" type="text" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="set-kecamatan">Kecamatan</label>
+                    <input class="form-control" id="set-kecamatan" type="text" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="set-pekon">Nama Pekon</label>
+                    <input class="form-control" id="set-pekon" type="text" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="set-kode-pekon">Kode Surat Pekon</label>
+                    <input class="form-control" id="set-kode-pekon" type="text" placeholder="WSH-KP" required />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="set-alamat">Alamat Kantor Pekon (Untuk Kop Surat)</label>
+                    <input class="form-control" id="set-alamat" type="text" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="set-telepon">Telepon / WhatsApp Kantor</label>
+                    <input class="form-control" id="set-telepon" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="set-email">Email Resmi Pekon</label>
+                    <input class="form-control" id="set-email" type="email" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="set-visi">Visi Pekon</label>
+                    <textarea class="form-control" id="set-visi" style="min-height: 60px;"></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="set-misi">Misi Pekon (1 baris per poin)</label>
+                    <textarea class="form-control" id="set-misi" style="min-height: 90px;"></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">Unggah Logo Kabupaten / Pekon (Untuk Kop Surat &amp; Header)</label>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <input type="file" id="input-upload-logo" accept="image/*" class="form-control" />
+                      <button type="button" class="btn btn-outline btn-sm" id="btn-reset-logo">Logo Default</button>
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Simpan Pengaturan Pekon</button>
+              </form>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="card">
+                <div class="toolbar">
+                  <h3 style="margin: 0; font-size: 1rem;">Daftar Aparatur Pekon</h3>
+                  <button class="btn btn-primary btn-sm" id="btn-add-aparatur">+ Tambah Aparatur</button>
+                </div>
+                <div class="table-wrap" id="table-aparatur-wrap"></div>
+              </div>
+
+              <div class="card">
+                <div class="toolbar" style="margin-bottom: 8px;">
+                  <h3 style="margin: 0; font-size: 1rem;">📊 Database Google Spreadsheet</h3>
+                  <span id="gsheet-card-badge" class="badge badge-neutral">Belum Terhubung</span>
+                </div>
+                <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px;">
+                  Hubungkan website ke Google Sheets agar data penduduk, surat keluar/masuk, permohonan warga, APBPekon, dan berita tersimpan online dan sinkron antar perangkat.
+                </p>
+                <div class="form-group">
+                  <label class="form-label" for="set-gsheet-url">URL Web App Google Apps Script (.../exec)</label>
+                  <input class="form-control" id="set-gsheet-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-gsheet-connect">🔗 Simpan &amp; Uji Koneksi</button>
+                  <button type="button" class="btn btn-accent btn-sm" id="btn-gsheet-push">⬆️ Kirim Semua Data ke Sheet</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-gsheet-pull">⬇️ Tarik Data dari Sheet</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-gsheet-guide">❓ Cara Pasang</button>
+                </div>
+                <div id="gsheet-status-detail" style="font-size: 0.78rem; color: var(--text-muted);"></div>
+              </div>
+
+              <div class="card">
+                <h3 style="margin-bottom: 8px; font-size: 1rem;">Keamanan &amp; Cadangan Data (Backup)</h3>
+                <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px;">
+                  Seluruh data tersimpan aman di browser perangkat ini. Lakukan ekspor JSON secara berkala untuk arsip kantor pekon.
+                </p>
+                <div class="form-group">
+                  <label class="form-label" for="set-pin">PIN Akses Dashboard (Kosongkan agar langsung masuk tanpa PIN)</label>
+                  <div style="display: flex; gap: 8px;">
+                    <input class="form-control" id="set-pin" type="password" placeholder="Misal: 123456" />
+                    <button type="button" class="btn btn-outline" id="btn-save-pin">Simpan PIN</button>
+                  </div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+                  <button type="button" class="btn btn-accent btn-sm" id="btn-backup-json">⬇️ Unduh Backup Data (.json)</button>
+                  <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+                    ⬆️ Pulihkan Data (.json)
+                    <input type="file" id="input-restore-json" accept=".json" class="hidden" />
+                  </label>
+                  <button type="button" class="btn btn-danger btn-sm" id="btn-reset-demo">Reset Data Awal</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="data.js"></script>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

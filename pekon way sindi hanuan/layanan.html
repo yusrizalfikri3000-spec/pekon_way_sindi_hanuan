@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan Surat &amp; Aspirasi — Pekon Way Sindi Hanuan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="layanan">
+
+  <div class="gov-strip">
+    <div class="container gov-strip-inner">
+      <div>Pemerintah Kabupaten Pesisir Barat • Kecamatan Karya Penggawa • <strong>Pekon Way Sindi Hanuan</strong></div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="strip-contact">Kode Pos 34878 • Jam Pelayanan: Senin–Jumat 08.00–15.30 WIB</span>
+        <button type="button" class="font-toggle-btn" id="btn-toggle-font" title="Perbesar ukuran tulisan agar lebih mudah dibaca">🔍 Perbesar Huruf</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo" id="public-brand-logo"></div>
+        <div>
+          <div class="brand-title" id="public-brand-title">Pekon Way Sindi Hanuan</div>
+          <div class="brand-sub" id="public-brand-sub">Kec. Karya Penggawa, Kab. Pesisir Barat</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="public-nav-links">
+        <a href="index.html" class="nav-link" data-nav="home">Beranda</a>
+        <a href="layanan.html" class="nav-link" data-nav="layanan">Layanan Surat</a>
+        <a href="profil.html" class="nav-link" data-nav="profil">Profil &amp; Aparatur</a>
+        <a href="pembangunan.html" class="nav-link" data-nav="pembangunan">APBPekon &amp; Pembangunan</a>
+        <a href="berita.html" class="nav-link" data-nav="berita">Berita &amp; Agenda</a>
+        <a href="dashboard.html" class="btn btn-primary nav-mobile-admin-link">⚙️ Dashboard Aparatur</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary">Dashboard Aparatur</a>
+        <button class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a> <span>/</span> <span>Layanan Surat &amp; Aspirasi</span>
+      </div>
+      <h1>📝 Layanan Surat &amp; Aspirasi Masyarakat</h1>
+      <p>Ajukan permohonan surat keterangan dari rumah, cek progres surat yang sedang dibuat, atau sampaikan laporan dan usulan untuk kemajuan pekon.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <!-- Panduan 3 Langkah Mudah -->
+        <div class="steps-guide">
+          <div class="step-guide-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong style="font-size:0.9rem;">Pilih Surat &amp; Isi Data</strong>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">Pilih jenis surat di bawah, lalu isi NIK, nama, dan keperluan Anda.</div>
+            </div>
+          </div>
+          <div class="step-guide-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong style="font-size:0.9rem;">Diproses Aparatur Pekon</strong>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">Juru Tulis &amp; Peratin menyiapkan dan menandatangani surat Anda.</div>
+            </div>
+          </div>
+          <div class="step-guide-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong style="font-size:0.9rem;">Ambil di Balai Pekon</strong>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">Cek status di sini, jika sudah "Selesai" silakan ambil di Balai Pekon.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items: start;">
+          <!-- Form Pengajuan Surat Warga -->
+          <div class="card">
+            <h3 style="margin-bottom: 4px;">📝 Formulir Permohonan Surat Warga</h3>
+            <p style="color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 12px;">
+              <strong>Langkah 1:</strong> Klik salah satu kotak jenis surat yang Anda butuhkan:
+            </p>
+
+            <div class="surat-picker-grid" id="visual-surat-picker"></div>
+
+            <div class="syarat-callout" id="surat-syarat-box">
+              <span>ℹ️</span>
+              <div id="surat-syarat-text">Siapkan <strong>KTP &amp; Kartu Keluarga (KK)</strong> saat mengambil surat di Balai Pekon.</div>
+            </div>
+
+            <form id="public-request-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="req-jenis">Jenis Surat yang Dipilih</label>
+                  <select class="form-control" id="req-jenis" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="req-nik">NIK KTP (16 Angka) *</label>
+                  <input class="form-control" id="req-nik" type="text" inputmode="numeric" minlength="16" maxlength="16" pattern="\d{16}" title="NIK harus tepat 16 digit angka" placeholder="Contoh: 1813031505880001" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="req-nama">Nama Lengkap Sesuai KTP</label>
+                  <input class="form-control" id="req-nama" type="text" placeholder="Ketik nama lengkap Anda" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="req-hp">Nomor HP / WhatsApp Aktif *</label>
+                  <input class="form-control" id="req-hp" type="tel" inputmode="numeric" minlength="10" maxlength="15" pattern="\d{10,15}" title="Nomor HP harus 10–15 digit angka" placeholder="Contoh: 081234567890" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="req-pemangku">Asal Pemangku / Dusun</label>
+                  <select class="form-control" id="req-pemangku" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="req-keperluan">Untuk Keperluan Apa?</label>
+                  <input class="form-control" id="req-keperluan" type="text" placeholder="Misal: Daftar sekolah / pinjaman bank" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 6px;">📨 Kirim Permohonan Surat Sekarang</button>
+            </form>
+
+            <div id="public-request-receipt" class="hidden" style="margin-top: 14px; padding: 14px; border-radius: 8px; background: var(--success-soft); color: var(--success); font-size: 0.9rem;"></div>
+          </div>
+
+          <!-- Cek Status & Form Pengaduan / Aspirasi -->
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div class="card" id="cek-surat-box">
+              <h3 style="margin-bottom: 6px;">🔍 Cek Status Surat Anda</h3>
+              <p style="color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 12px;">Sudah mengajukan surat? Masukkan <strong>NIK KTP</strong> atau <strong>Kode Tiket</strong> (misal: <code>REQ-001</code>) untuk melihat apakah surat sudah selesai.</p>
+              <div style="display: flex; gap: 8px;">
+                <input class="form-control" id="cek-status-input" type="text" placeholder="Ketik NIK atau Kode Tiket (mis. REQ-001)" />
+                <button class="btn btn-primary" id="btn-cek-status" type="button">Cek Status</button>
+              </div>
+              <div id="cek-status-result" style="margin-top: 12px; font-size: 0.88rem;"></div>
+            </div>
+
+            <div class="card" id="aspirasi-box">
+              <h3 style="margin-bottom: 6px;">💬 Sampaikan Usulan atau Keluhan Warga</h3>
+              <p style="color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 12px;">Ada jalan berlubang, lampu jalan mati, atau usulan kegiatan pekon? Tulis di sini agar segera ditindaklanjuti aparatur.</p>
+              <form id="public-complaint-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="adu-nama">Nama Anda</label>
+                    <input class="form-control" id="adu-nama" type="text" placeholder="Nama lengkap" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="adu-kategori">Pilih Topik Laporan</label>
+                    <select class="form-control" id="adu-kategori">
+                      <option value="Infrastruktur & Jalan">🛣️ Jalan, Drainase &amp; Lampu Jalan</option>
+                      <option value="Pelayanan Administrasi">📄 Pelayanan Kantor Pekon</option>
+                      <option value="Sosial & Bantuan">🤝 Bantuan Sosial / Kesehatan</option>
+                      <option value="Lingkungan & Kebersihan">🌿 Lingkungan &amp; Kebersihan</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="adu-isi">Ceritakan Lokasi &amp; Masalahnya</label>
+                    <textarea class="form-control" id="adu-isi" placeholder="Contoh: Lampu jalan di Pemangku II (Dusun Tardana) dekat mushola mati sejak kemarin..." required></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-accent" style="width:100%;">📣 Kirim Laporan / Usulan</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 id="footer-pekon-name">Pemerintah Pekon Way Sindi Hanuan</h4>
+          <p id="footer-alamat" style="margin-bottom: 8px;"></p>
+          <p id="footer-kontak" style="margin-bottom: 0;"></p>
+        </div>
+        <div>
+          <h4>Halaman Website</h4>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <a href="index.html">Beranda Pekon</a>
+            <a href="layanan.html">Layanan Surat &amp; Aspirasi</a>
+            <a href="profil.html">Profil &amp; Aparatur Pekon</a>
+            <a href="pembangunan.html">APBPekon &amp; Pembangunan</a>
+            <a href="berita.html">Berita &amp; Agenda</a>
+          </div>
+        </div>
+        <div>
+          <h4>Akses Aparatur Pekon</h4>
+          <p style="margin-bottom: 10px;">Masuk ke ruang kerja aparatur untuk memproses permohonan surat warga dan membuat surat otomatis.</p>
+          <a href="dashboard.html?tab=permohonan" class="btn btn-accent btn-sm">Buka Antrean Aparatur</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pemerintah Pekon Way Sindi Hanuan — Kec. Karya Penggawa, Kab. Pesisir Barat</span>
+        <span>Sistem Informasi &amp; Administrasi Pekon (SIP-Pekon)</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Navigasi HP">
+    <a href="index.html" class="mobile-bottom-item" data-nav="home"><span class="mb-icon">🏠</span><span>Beranda</span></a>
+    <a href="layanan.html" class="mobile-bottom-item" data-nav="layanan"><span class="mb-icon">📝</span><span>Surat</span></a>
+    <a href="profil.html" class="mobile-bottom-item" data-nav="profil"><span class="mb-icon">🏛️</span><span>Profil</span></a>
+    <a href="pembangunan.html" class="mobile-bottom-item" data-nav="pembangunan"><span class="mb-icon">🏗️</span><span>Dana</span></a>
+    <a href="berita.html" class="mobile-bottom-item" data-nav="berita"><span class="mb-icon">📢</span><span>Kabar</span></a>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="data.js"></script>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
